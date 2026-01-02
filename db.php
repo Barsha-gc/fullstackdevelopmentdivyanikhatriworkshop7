@@ -2,7 +2,7 @@
 $server = "localhost";
 $username = "root";
 $password = "";
-$database = "herald";
+$database = "heraldcollege_db";
 
 try {
     $pdo = new PDO(

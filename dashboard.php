@@ -15,13 +15,15 @@ $theme = $_COOKIE['theme'] ?? 'light';
     <title>Dashboard</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="dashboard <?= $theme ?>">
+<body class="dashboard <?= htmlspecialchars($theme) ?>">
 
 <div class="dashboard-content">
-    <h2>Welcome, <?= $_SESSION['name'] ?></h2>
+    <h2>Welcome, <?= htmlspecialchars($_SESSION['name']) ?></h2>
 
-    <a href="preference.php">Change Theme</a> |
-    <a href="logout.php">Logout</a>
+    <p>
+        <a href="preference.php">Change Theme</a> |
+        <a href="logout.php">Logout</a>
+    </p>
 
     <p>This is your dashboard.</p>
 </div>

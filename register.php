@@ -2,18 +2,26 @@
 require 'db.php';
 $error = "";
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $student_id = $_POST['student_id'];
-    $name = $_POST['name'];
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $student_id = trim($_POST['student_id']);
+    $name = trim($_POST['name']);
     $password = password_hash($_POST['password'], PASSWORD_BCRYPT);
 
     try {
         $stmt = $pdo->prepare(
-            "INSERT INTO students (student_id, name, password) VALUES (?, ?, ?)"
+            "INSERT INTO students (student_id, name, password)
+             VALUES (:student_id, :name, :password)"
         );
-        $stmt->execute([$student_id, $name, $password]);
+
+        $stmt->execute([
+            ':student_id' => $student_id,
+            ':name' => $name,
+            ':password' => $password
+        ]);
+
         header("Location: login.php");
         exit;
+
     } catch (PDOException $e) {
         $error = "Student ID already exists!";
     }
@@ -28,11 +36,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </head>
 <body class="register-page">
 
-<form>
+<form method="POST">
     <h2>Student Registration</h2>
 
     <?php if ($error): ?>
-        <p><?= $error ?></p>
+        <p style="color:red;"><?= htmlspecialchars($error) ?></p>
     <?php endif; ?>
 
     <input type="text" name="student_id" placeholder="Student ID" required>
